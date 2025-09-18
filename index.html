@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procom.al - Zgjedhja e duhur për internet, televizion dhe celular</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .fiber-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%, #475569 75%, #64748b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .fiber-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(139, 92, 246, 0.2) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+        
+        .fiber-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(45deg, transparent 40%, rgba(59, 130, 246, 0.1) 50%, transparent 60%),
+                linear-gradient(-45deg, transparent 40%, rgba(16, 185, 129, 0.1) 50%, transparent 60%);
+            background-size: 60px 60px;
+            animation: move 20s linear infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        @keyframes move {
+            0% { transform: translateX(-60px) translateY(-60px); }
+            100% { transform: translateX(0) translateY(0); }
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .speed-test-active {
+            animation: speedTest 3s ease-in-out;
+        }
+        
+        @keyframes speedTest {
+            0% { width: 0%; }
+            50% { width: 75%; }
+            100% { width: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="text-2xl font-bold text-blue-600">Procom.al</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">HOME</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">RRETH NESH</a>
+                    <a href="#packages" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">PAKETAT</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">CONTACT</a>
+                </div>
+                <button class="md:hidden text-gray-700" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="mobileMenu" class="hidden md:hidden mt-4 space-y-2">
+                <a href="#home" class="block text-gray-700 hover:text-blue-600 py-2">HOME</a>
+                <a href="#about" class="block text-gray-700 hover:text-blue-600 py-2">RRETH NESH</a>
+                <a href="#packages" class="block text-gray-700 hover:text-blue-600 py-2">PAKETAT</a>
+                <a href="#contact" class="block text-gray-700 hover:text-blue-600 py-2">CONTACT</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center text-white relative overflow-hidden bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900">
+        <!-- Fiber Optic SVG Background -->
+        <div class="absolute inset-0 z-0">
+            <svg class="w-full h-full object-cover" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                    <linearGradient id="fiberGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#1e40af;stop-opacity:0.8" />
+                        <stop offset="50%" style="stop-color:#3b82f6;stop-opacity:0.9" />
+                        <stop offset="100%" style="stop-color:#60a5fa;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="coreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:0.9" />
+                        <stop offset="100%" style="stop-color:#0891b2;stop-opacity:1" />
+                    </linearGradient>
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                        <feMerge> 
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                
+                <!-- Main fiber cable coming from left -->
+                <path d="M0,400 Q300,380 600,400 Q900,420 1200,400" stroke="url(#fiberGradient)" stroke-width="40" fill="none" opacity="0.8">
+                    <animate attributeName="stroke-width" values="40;45;40" dur="3s" repeatCount="indefinite"/>
+                </path>
+                
+                <!-- Fiber core (inner light) -->
+                <path d="M0,400 Q300,380 600,400 Q900,420 1200,400" stroke="url(#coreGradient)" stroke-width="8" fill="none" filter="url(#glow)">
+                    <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+                </path>
+                
+                <!-- Cross-section view on the right showing fiber internals -->
+                <g transform="translate(800,200)">
+                    <!-- Outer cladding -->
+                    <circle cx="0" cy="0" r="80" fill="none" stroke="#3b82f6" stroke-width="3" opacity="0.6"/>
+                    <circle cx="0" cy="0" r="60" fill="none" stroke="#60a5fa" stroke-width="2" opacity="0.7"/>
+                    
+                    <!-- Core -->
+                    <circle cx="0" cy="0" r="25" fill="url(#coreGradient)" opacity="0.9" filter="url(#glow)">
+                        <animate attributeName="r" values="25;30;25" dur="2s" repeatCount="indefinite"/>
+                    </circle>
+                    
+                    <!-- Light rays inside core -->
+                    <g opacity="0.8">
+                        <line x1="-20" y1="0" x2="20" y2="0" stroke="#06b6d4" stroke-width="2" filter="url(#glow)">
+                            <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="-15" y1="-10" x2="15" y2="10" stroke="#0891b2" stroke-width="1.5" filter="url(#glow)">
+                            <animate attributeName="opacity" values="0.5;1;0.5" dur="1.8s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="-15" y1="10" x2="15" y2="-10" stroke="#0e7490" stroke-width="1.5" filter="url(#glow)">
+                            <animate attributeName="opacity" values="0.4;1;0.4" dur="2.2s" repeatCount="indefinite"/>
+                        </line>
+                    </g>
+                    
+                    <!-- Labels for cross-section -->
+                    <text x="0" y="110" text-anchor="middle" fill="#60a5fa" font-size="14" font-family="Inter">Fibër Optike</text>
+                    <text x="0" y="125" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="Inter">Prerje Tërthore</text>
+                </g>
+                
+                <!-- Additional fiber strands -->
+                <path d="M0,350 Q350,330 700,350 Q1000,370 1200,350" stroke="#1e40af" stroke-width="20" fill="none" opacity="0.4">
+                    <animate attributeName="opacity" values="0.2;0.6;0.2" dur="4s" repeatCount="indefinite"/>
+                </path>
+                <path d="M0,450 Q250,470 550,450 Q850,430 1200,450" stroke="#3730a3" stroke-width="25" fill="none" opacity="0.3">
+                    <animate attributeName="opacity" values="0.1;0.5;0.1" dur="5s" repeatCount="indefinite"/>
+                </path>
+                
+                <!-- Light particles traveling through fiber -->
+                <circle r="4" fill="#06b6d4" filter="url(#glow)">
+                    <animateMotion dur="3s" repeatCount="indefinite">
+                        <mpath href="#fiberPath"/>
+                    </animateMotion>
+                    <animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/>
+                </circle>
+                <path id="fiberPath" d="M0,400 Q300,380 600,400 Q900,420 1200,400" stroke="none" fill="none"/>
+                
+                <!-- More light particles with different timing -->
+                <circle r="3" fill="#0891b2" filter="url(#glow)">
+                    <animateMotion dur="2.5s" repeatCount="indefinite" begin="1s">
+                        <mpath href="#fiberPath"/>
+                    </animateMotion>
+                    <animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite" begin="1s"/>
+                </circle>
+            </svg>
+        </div>
+        
+        <!-- Content positioned on the left -->
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-2xl">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">Zgjedhja e duhur</h1>
+                <p class="text-2xl md:text-3xl mb-8 text-blue-200 font-medium">Me të miret në treg</p>
+                <p class="text-xl mb-12 leading-relaxed text-gray-200 max-w-xl">
+                    Internet me fibër optike, televizion HD dhe shërbime celulare me cilësinë më të lartë në Shqipëri
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6">
+                    <button onclick="document.getElementById('packages').scrollIntoView({behavior: 'smooth'})" class="bg-blue-600 hover:bg-blue-700 px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        Shiko Paketat
+                    </button>
+                    <button onclick="runSpeedTest(); document.getElementById('speedTestBtn').scrollIntoView({behavior: 'smooth'});" class="glass-card hover:bg-white hover:bg-opacity-20 px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 border border-blue-400">
+                        Testo Shpejtësinë                        
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">Rreth Nesh</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Procom.al është kompania lider në Shqipëri për shërbimet e internetit, televizionit dhe celularit. 
+                    Me teknologjinë më të avancuar të fibër optikës, ne ofrojmë shpejtësi të paprecedentë dhe cilësi të garantuar.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Shpejtësi e Lartë</h3>
+                    <p class="text-gray-600">Deri në 1 Gbps me fibër optike</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Cilësi e Garantuar</h3>
+                    <p class="text-gray-600">99.9% uptime dhe mbështetje 24/7</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Mbulim Kombëtar</h3>
+                    <p class="text-gray-600">Në të gjitha qytetet kryesore</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-6">Paketat Tona</h2>
+                <div class="flex justify-center mb-8">
+                    <div class="bg-white rounded-lg p-2 shadow-lg">
+                        <button onclick="showPackages('family')" id="familyBtn" class="px-6 py-3 rounded-lg font-semibold bg-blue-600 text-white">
+                            Familje
+                        </button>
+                        <button onclick="showPackages('business')" id="businessBtn" class="px-6 py-3 rounded-lg font-semibold text-gray-600 hover:text-blue-600">
+                            Biznes
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Family Packages -->
+            <div id="familyPackages" class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow">
+                    <h3 class="text-2xl font-bold text-center mb-4">Starter</h3>
+                    <div class="text-center mb-6">
+                        <span class="text-4xl font-bold text-blue-600">2,500</span>
+                        <span class="text-gray-600">ALL/muaj</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Internet 100 Mbps
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            50+ Kanale TV
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Mbështetje 24/7
+                        </li>
+                    </ul>
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                        Zgjidh Paketën
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow border-2 border-blue-500 relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                        Më e Popullarizuar
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-4">Premium</h3>
+                    <div class="text-center mb-6">
+                        <span class="text-4xl font-bold text-blue-600">4,500</span>
+                        <span class="text-gray-600">ALL/muaj</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Internet 500 Mbps
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            150+ Kanale TV + HD
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Celular 20GB
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Instalim Falas
+                        </li>
+                    </ul>
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                        Zgjidh Paketën
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow">
+                    <h3 class="text-2xl font-bold text-center mb-4">Ultra</h3>
+                    <div class="text-center mb-6">
+                        <span class="text-4xl font-bold text-blue-600">6,500</span>
+                        <span class="text-gray-600">ALL/muaj</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Internet 1 Gbps
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            200+ Kanale TV + 4K
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Celular 50GB
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Prioritet në Mbështetje
+                        </li>
+                    </ul>
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                        Zgjidh Paketën
+                    </button>
+                </div>
+            </div>
+
+            <!-- Business Packages -->
+            <div id="businessPackages" class="hidden grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow">
+                    <h3 class="text-2xl font-bold text-center mb-4">Business Start</h3>
+                    <div class="text-center mb-6">
+                        <span class="text-4xl font-bold text-blue-600">8,500</span>
+                        <span class="text-gray-600">ALL/muaj</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Internet 200 Mbps
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            IP Statike
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Mbështetje Teknike
+                        </li>
+                    </ul>
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                        Kontakto për Ofertë
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow border-2 border-blue-500 relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white px-4 py-1 rounded-full text-sm font-semibold">
+                        Më e Zgjedhur
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mb-4">Business Pro</h3>
+                    <div class="text-center mb-6">
+                        <span class="text-4xl font-bold text-blue-600">15,500</span>
+                        <span class="text-gray-600">ALL/muaj</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Internet 1 Gbps
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            IP Statike + Backup
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            SLA 99.9%
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Mbështetje Prioritare
+                        </li>
+                    </ul>
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                        Kontakto për Ofertë
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow">
+                    <h3 class="text-2xl font-bold text-center mb-4">Enterprise</h3>
+                    <div class="text-center mb-6">
+                        <span class="text-4xl font-bold text-blue-600">Personalizuar</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Internet deri në 10 Gbps
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Zgjidhje të Personalizuara
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Account Manager
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            SLA 99.99%
+                        </li>
+                    </ul>
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                        Kontakto për Ofertë
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Contracts -->
+                <div class="text-center p-8 bg-gray-50 rounded-xl">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Kontratat</h3>
+                    <p class="text-gray-600 mb-6">Kushte të qarta dhe transparente për të gjitha shërbimet tona</p>
+                    <button onclick="showContracts()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                        Shiko Kontratat
+                    </button>
+                </div>
+
+                <!-- Quality -->
+                <div class="text-center p-8 bg-gray-50 rounded-xl">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Cilësia</h3>
+                    <p class="text-gray-600 mb-6">Standardet më të larta të cilësisë dhe shërbimit për klientët tanë</p>
+                    <button onclick="showQuality()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                        Mëso Më Shumë
+                    </button>
+                </div>
+
+                <!-- Speed Test -->
+                <div class="text-center p-8 bg-gray-50 rounded-xl">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Test Shpejtësie</h3>
+                    <p class="text-gray-600 mb-6">Testo shpejtësinë e internetit tënd tani</p>
+                    <button onclick="runSpeedTest()" id="speedTestBtn" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                        Fillo Testin
+                    </button>
+                    <div id="speedResult" class="hidden mt-4">
+                        <div class="bg-white rounded-lg p-4 shadow-inner">
+                            <div class="text-sm text-gray-600 mb-2">Shpejtësia e Shkarkimit</div>
+                            <div class="bg-gray-200 rounded-full h-4 mb-2">
+                                <div id="speedBar" class="bg-purple-600 h-4 rounded-full transition-all duration-3000" style="width: 0%"></div>
+                            </div>
+                            <div id="speedValue" class="text-2xl font-bold text-purple-600">0 Mbps</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-900 text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-6">Kontakti & Adresa</h2>
+                <p class="text-xl text-gray-300">Na kontaktoni për më shumë informacion ose vizitoni zyrat tona</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Informacioni i Kontaktit</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <svg class="w-6 h-6 text-blue-400 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <div>
+                                <div class="font-semibold">Telefon</div>
+                                <div class="text-gray-300">+355 4 123 4567</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-6 h-6 text-blue-400 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            <div>
+                                <div class="font-semibold">Email</div>
+                                <div class="text-gray-300">info@procom.al</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-6 h-6 text-blue-400 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <div>
+                                <div class="font-semibold">Orari i Punës</div>
+                                <div class="text-gray-300">Hënë - Premte: 8:00 - 18:00</div>
+                                <div class="text-gray-300">Shtunë: 9:00 - 15:00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Adresa Jonë</h3>
+                    <div class="bg-gray-800 rounded-lg p-6">
+                        <div class="flex items-start">
+                            <svg class="w-6 h-6 text-blue-400 mr-4 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <div>
+                                <div class="font-semibold text-lg mb-2">Zyra Kryesore</div>
+                                <div class="text-gray-300 leading-relaxed">
+                                    Rruga "Dëshmorët e Kombit"<br>
+                                    Pallati "Twin Towers", Kati 15<br>
+                                    Tiranë 1001, Shqipëri
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-gray-700">
+                            <div class="text-sm text-gray-400 mb-2">Zyra të tjera:</div>
+                            <div class="text-gray-300 text-sm">
+                                • Durrës - Rruga "Taulantia"<br>
+                                • Vlorë - Bulevardi "Ismail Qemali"<br>
+                                • Shkodër - Rruga "Marin Barleti"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <div class="text-2xl font-bold text-blue-400 mb-4">Procom.al</div>
+            <p class="text-gray-400 mb-4">Zgjedhja e duhur për internet, televizion dhe celular</p>
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">Facebook</a>
+                <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">Instagram</a>
+                <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">LinkedIn</a>
+            </div>
+            <p class="text-gray-500 text-sm">© 2024 Procom.al. Të gjitha të drejtat e rezervuara.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="contractModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-96 overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold">Kushtet e Kontratës</h3>
+                    <button onclick="closeModal('contractModal')" class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="space-y-4 text-gray-600">
+                    <p><strong>1. Kohëzgjatja:</strong> Kontratat janë për 12 ose 24 muaj me mundësi rinovimi automatik.</p>
+                    <p><strong>2. Instalimi:</strong> Instalimi kryhet brenda 3-5 ditëve pune nga konfirmimi.</p>
+                    <p><strong>3. Pagesa:</strong> Pagesa kryhet çdo muaj paraprakisht deri më datën 5 të muajit.</p>
+                    <p><strong>4. Mbështetja:</strong> Mbështetje teknike 24/7 për të gjithë klientët.</p>
+                    <p><strong>5. Anulimi:</strong> Kontrata mund të anulohet me njoftim 30 ditë paraprakisht.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="qualityModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-96 overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-2xl font-bold">Standardet e Cilësisë</h3>
+                    <button onclick="closeModal('qualityModal')" class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="space-y-4 text-gray-600">
+                    <p><strong>Uptime 99.9%:</strong> Garantojmë disponueshmëri të shërbimit 99.9% të kohës.</p>
+                    <p><strong>Fibër Optike:</strong> Teknologjia më e avancuar për shpejtësi maksimale.</p>
+                    <p><strong>Mbështetje 24/7:</strong> Ekip i specializuar gati të ndihmojë në çdo kohë.</p>
+                    <p><strong>Monitorim i Vazhdueshëm:</strong> Rrjeti monitorohet 24 orë në ditë.</p>
+                    <p><strong>Certifikime ISO:</strong> Të gjitha proceset janë të certifikuara ISO 9001.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function showPackages(type) {
+            const familyPackages = document.getElementById('familyPackages');
+            const businessPackages = document.getElementById('businessPackages');
+            const familyBtn = document.getElementById('familyBtn');
+            const businessBtn = document.getElementById('businessBtn');
+
+            if (type === 'family') {
+                familyPackages.classList.remove('hidden');
+                businessPackages.classList.add('hidden');
+                familyBtn.classList.add('bg-blue-600', 'text-white');
+                familyBtn.classList.remove('text-gray-600');
+                businessBtn.classList.remove('bg-blue-600', 'text-white');
+                businessBtn.classList.add('text-gray-600');
+            } else {
+                familyPackages.classList.add('hidden');
+                businessPackages.classList.remove('hidden');
+                businessBtn.classList.add('bg-blue-600', 'text-white');
+                businessBtn.classList.remove('text-gray-600');
+                familyBtn.classList.remove('bg-blue-600', 'text-white');
+                familyBtn.classList.add('text-gray-600');
+            }
+        }
+
+        function showContracts() {
+            document.getElementById('contractModal').classList.remove('hidden');
+        }
+
+        function showQuality() {
+            document.getElementById('qualityModal').classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function runSpeedTest() {
+            const btn = document.getElementById('speedTestBtn');
+            const result = document.getElementById('speedResult');
+            const speedBar = document.getElementById('speedBar');
+            const speedValue = document.getElementById('speedValue');
+
+            btn.textContent = 'Duke testuar...';
+            btn.disabled = true;
+            result.classList.remove('hidden');
+
+            // Simulate speed test
+            let speed = 0;
+            const targetSpeed = Math.floor(Math.random() * 400) + 100; // Random speed between 100-500 Mbps
+            
+            const interval = setInterval(() => {
+                speed += Math.floor(Math.random() * 20) + 5;
+                if (speed >= targetSpeed) {
+                    speed = targetSpeed;
+                    clearInterval(interval);
+                    btn.textContent = 'Testo Përsëri';
+                    btn.disabled = false;
+                }
+                
+                const percentage = (speed / 500) * 100; // Assuming max 500 Mbps for the bar
+                speedBar.style.width = Math.min(percentage, 100) + '%';
+                speedValue.textContent = speed + ' Mbps';
+            }, 100);
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            const contractModal = document.getElementById('contractModal');
+            const qualityModal = document.getElementById('qualityModal');
+            
+            if (e.target === contractModal) {
+                contractModal.classList.add('hidden');
+            }
+            if (e.target === qualityModal) {
+                qualityModal.classList.add('hidden');
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9813ba2df49cbc1a',t:'MTc1ODIyODc0OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
